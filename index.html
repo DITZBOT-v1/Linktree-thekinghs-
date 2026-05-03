@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE KING HEADSHOT</title><style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+  background:#0f2027;
+}
+
+.bg{
+  position:fixed; inset:0;
+  background: linear-gradient(270deg,#0f2027,#203a43,#2c5364,#1c92d2,#0f2027);
+  background-size: 1000% 1000%;
+  animation: gradientMove 20s ease infinite;
+  z-index:-2;
+}
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.particles span{
+  position:absolute;
+  display:block;
+  width:6px;height:6px;
+  background:rgba(255,255,255,0.7);
+  border-radius:50%;
+  box-shadow:0 0 10px rgba(255,255,255,0.8);
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{ transform: translateY(100vh) scale(0.5); opacity:0 }
+  20%{ opacity:1 }
+  to{ transform: translateY(-10vh) scale(1.2); opacity:0 }
+}
+
+.container{
+  position:relative;
+  max-width:400px;
+  margin:auto;
+  padding:24px;
+}
+
+.card{
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:18px;
+  padding:20px;
+}
+
+.profile img{
+  width:110px;height:110px;border-radius:50%;
+  border:3px solid rgba(255,255,255,0.8);
+}
+
+.link{
+  display:block;
+  margin:10px 0;
+  padding:14px;
+  border-radius:14px;
+  background: rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  color:white; text-decoration:none;
+}
+
+.link:hover{
+  transform: scale(1.05);
+  background:white;
+  color:black;
+}
+
+footer{margin-top:10px;font-size:12px;opacity:.7}
+
+</style></head><body>
+<div class="bg"></div>
+<div class="particles" id="particles"></div><div class="container">
+  <div class="card">
+    <img src="profile.jpg">
+    <h2>THE KING HEADSHOT</h2>
+    <p>@the_king_headshot</p><a href="https://wa.me/6287824075933" class="link">Kontak Admin</a>
+<a href="https://chat.whatsapp.com/DIuH6vU7pQIE43rnfrv08j" class="link">GRUP CHEAT FREE #1 </a>
+<a href="https://chat.whatsapp.com/H50oUAWfHtc2MQsNDc4VwK" class="link">GRUP CHEAT FREE #2 </a>
+<a href="https://sociabuzz.com/the_king_headshot/tribe" class="link">SEDEKAH NYA KAKA </a>
+<a href="https://www.youtube.com/@THEKINGHEADSHOT999" class="link">YouTube Channel</a>
+<a href="https://whatsapp.com/channel/0029VbBuwWM8vd1YHS9Mtd2Y" class="link">WhatsApp Channel</a>
+
+<div id="counter">👁️ Pengunjung: loading...</div>
+<footer>© 2026 Linktree by the king headshot</footer>
+
+  </div>
+</div><script>
+// particles
+const wrap = document.getElementById('particles');
+for(let i=0;i<40;i++){
+  let s=document.createElement('span');
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(6+Math.random()*10)+'s';
+  wrap.appendChild(s);
+}
+
+// FIXED COUNTER
+fetch('https://api.countapi.xyz/get/ditz-linktree-2026/views')
+.then(res=>res.json())
+.then(res=>{
+  if(res.value!==undefined){
+    document.getElementById('counter').innerText='👁️ Pengunjung: '+res.value;
+  }else{
+    return fetch('https://api.countapi.xyz/hit/ditz-linktree-2026/views')
+    .then(res=>res.json())
+    .then(res=>{
+      document.getElementById('counter').innerText='👁️ Pengunjung: '+res.value;
+    });
+  }
+})
+.catch(()=>{
+  document.getElementById('counter').innerText='👁️ Pengunjung: 0';
+});
+</script></body>
+</html>
